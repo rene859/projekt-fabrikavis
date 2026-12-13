@@ -15,7 +15,7 @@ a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding
 <button id="m3">Otvori 3D model</button><div id="ls"></div>
 <small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
 <script>
-var M={"s": "q5Ytwy6+2vCWLYmDShWBqw==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
+var M={"s": "JDW5lp44j8Q3o5LtTwtaQQ==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 async function dec(url){var r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('datoteka '+r.status);var b=new Uint8Array(await r.arrayBuffer());
  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
