@@ -10,19 +10,25 @@ a.f{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid 
 a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding:4px 6px;text-align:center}a.f span{font-size:14px}a.f i{display:block;font-style:normal;color:#8a8a8a;font-size:12px}
 #doc{display:none}</style></head>
 <body><div class="b"><form id="f"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije, koordinacijski model</p>
-<input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus><button id="g">Otvori</button><div id="e"></div></form>
+<input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#555;margin:0 0 14px"><input id="zp" type="checkbox" checked style="width:auto;margin:0"> Zapamti me na ovom uređaju</label>
+<button id="g">Otvori</button><div id="e"></div></form>
 <div id="doc"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije · revizija <span id="rv"></span></p>
 <button id="m3">Otvori 3D model</button><div id="ls"></div>
-<small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
+<small><a href="#" id="odj" style="color:#6b6b6b">Odjava s ovog uređaja</a></small><small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
 <script>
-var M={"s": "JDW5lp44j8Q3o5LtTwtaQQ==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
+var M={"s": "LNWE3jrwfkoO9Vr80w0xzg==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
+function idb(){return new Promise(function(ok,no){var r=indexedDB.open('tk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
+async function kget(){try{var db=await idb();return await new Promise(function(ok){var q=db.transaction('k').objectStore('k').get(M.s);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}catch(x){return null}}
+async function kset(k){try{var db=await idb();db.transaction('k','readwrite').objectStore('k').put(k,M.s)}catch(x){}}
+async function kdel(){try{var db=await idb();db.transaction('k','readwrite').objectStore('k').clear()}catch(x){}}
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 async function dec(url){var r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('datoteka '+r.status);var b=new Uint8Array(await r.arrayBuffer());
  var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
  return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip')))}
 async function unlock(pw){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
  K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.s),iterations:M.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
- var man=await (await dec('d/0.bin')).json();return man}
+ return await (await dec('d/0.bin')).json()}
 function show(man){document.getElementById('f').style.display='none';document.getElementById('doc').style.display='block';document.getElementById('rv').textContent=man.rev;
  var ls=document.getElementById('ls');man.groups.forEach(function(g){var h=document.createElement('h2');h.textContent=g.name;ls.appendChild(h);
   g.files.forEach(function(f){var a=document.createElement('a');a.className='f';a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=f.label;
@@ -39,8 +45,10 @@ async function go(pw,silent){var g=document.getElementById('g'),e=document.getEl
  if(location.protocol==='http:'&&location.hostname!=='localhost'){e.textContent='Otvorite sigurnu adresu: https://projekt.fabrikavis.hr';return}
  if(!window.crypto||!crypto.subtle||!window.DecompressionStream){e.textContent='Preglednik je prestar. Otvorite u novijem Chromeu ili Safariju.';return}
  g.disabled=true;g.textContent='Otvaram…';e.textContent='';
- try{var man=await unlock(pw);try{sessionStorage.setItem('tkp',pw)}catch(x){}show(man)}
+ try{var man=await unlock(pw);if(document.getElementById('zp').checked)await kset(K);show(man)}
  catch(x){g.disabled=false;g.textContent='Otvori';if(!silent)e.textContent=(x.name==='OperationError')?'Kriva lozinka.':'Greška: '+x.message}}
 document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();go(document.getElementById('p').value)});
-try{var sp=sessionStorage.getItem('tkp');if(sp)go(sp,true)}catch(x){}
+document.getElementById('odj').addEventListener('click',async function(ev){ev.preventDefault();await kdel();location.reload()});
+(async function(){if(location.protocol==='http:'&&location.hostname!=='localhost')return;var k=await kget();if(!k)return;K=k;
+ try{show(await (await dec('d/0.bin')).json())}catch(x){K=null;await kdel()}})();
 </script></body></html>
