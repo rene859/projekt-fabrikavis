@@ -39,7 +39,7 @@ function show(man){document.getElementById('f').style.display='none';document.ge
     catch(err){alert('Preuzimanje nije uspjelo: '+err.message)}t.textContent=o});ls.appendChild(a)})})}
 document.getElementById('m3').addEventListener('click',async function(){var g=this;g.disabled=true;g.textContent='Učitavam model…';
  try{var html=await (await dec('m.bin')).text();
-  html=html.replace('</body>','<button onclick="location.reload()" style="position:fixed;left:12px;bottom:12px;z-index:99;font:600 14px system-ui;padding:9px 14px;border:0;border-radius:9px;background:#1d2227;color:#fff">Dokumentacija</button></body>');
+  html=html.replace('</body>','<button onclick="location.reload()" style="position:fixed;right:12px;bottom:12px;z-index:99;font:600 14px system-ui;padding:9px 14px;border:0;border-radius:9px;background:#1d2227;color:#fff">Dokumentacija</button></body>');
   document.open();document.write(html);document.close()}catch(x){g.disabled=false;g.textContent='Otvori 3D model';alert('Greška: '+x.message)}});
 async function go(pw,silent){var g=document.getElementById('g'),e=document.getElementById('e');
  if(location.protocol==='http:'&&location.hostname!=='localhost'){e.textContent='Otvorite sigurnu adresu: https://projekt.fabrikavis.hr';return}
