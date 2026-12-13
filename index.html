@@ -1,25 +1,46 @@
 <!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Fabrika Tkalča · projekt</title>
-<style>*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#f4f2ee;color:#1d2227;min-height:100vh;display:flex;align-items:center;justify-content:center}
-.b{width:min(92vw,380px);background:#fff;border:1px solid #e2ddd3;border-radius:14px;padding:28px 24px}h1{font-size:20px;margin:0 0 4px}p{margin:0 0 18px;color:#6b6b6b;font-size:14px}
-input{width:100%;font-size:17px;padding:12px 14px;border:1px solid #cfc8bb;border-radius:10px;margin-bottom:12px}button{width:100%;font-size:17px;padding:12px;border:0;border-radius:10px;background:#1d2227;color:#fff;font-weight:600}
-button:disabled{opacity:.6}#e{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}small{display:block;margin-top:16px;color:#9a9a9a;font-size:12px}</style></head>
-<body><form class="b" id="f"><h1>Fabrika Tkalča</h1><p>Tkalčićeva 10 · instalacije, 3D koordinacijski model</p>
-<input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus><button id="g">Otvori</button><div id="e"></div>
-<small>Revizija R1 13.12.2026. Mjerodavni su projekti projektanata.</small></form>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:#f4f2ee;color:#1d2227;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px 0}
+.b{width:min(92vw,440px);background:#fff;border:1px solid #e2ddd3;border-radius:14px;padding:26px 22px}h1{font-size:20px;margin:0 0 4px}p.s{margin:0 0 18px;color:#6b6b6b;font-size:14px}
+input{width:100%;font-size:17px;padding:12px 14px;border:1px solid #cfc8bb;border-radius:10px;margin-bottom:12px}
+button{width:100%;font-size:17px;padding:12px;border:0;border-radius:10px;background:#1d2227;color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+#e{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}small{display:block;margin-top:16px;color:#9a9a9a;font-size:12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b6b6b;margin:22px 0 8px}
+a.f{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid #e2ddd3;border-radius:10px;margin-bottom:8px;color:inherit;text-decoration:none;cursor:pointer}
+a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding:4px 6px;text-align:center}a.f span{font-size:14px}a.f i{display:block;font-style:normal;color:#8a8a8a;font-size:12px}
+#doc{display:none}</style></head>
+<body><div class="b"><form id="f"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije, koordinacijski model</p>
+<input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus><button id="g">Otvori</button><div id="e"></div></form>
+<div id="doc"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije · revizija <span id="rv"></span></p>
+<button id="m3">Otvori 3D model</button><div id="ls"></div>
+<small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
 <script>
-var M={"s": "reE/pOxJVd8nBAd3TvcRBA==", "i": "/BnTtLcwXcjEgTPC", "n": 600000, "v": "R1 13.12.2026."};
+var M={"s": "q5Ytwy6+2vCWLYmDShWBqw==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-document.getElementById('f').addEventListener('submit',async function(ev){ev.preventDefault();var g=document.getElementById('g'),e=document.getElementById('e');
- if(location.protocol==='http:'){e.textContent='Otvorite sigurnu adresu: https://projekt.fabrikavis.hr';return}if(!window.crypto||!crypto.subtle||!window.DecompressionStream){e.textContent='Preglednik je prestar. Otvorite u novijem Chromeu ili Safariju.';return}
+async function dec(url){var r=await fetch(url,{cache:'no-cache'});if(!r.ok)throw new Error('datoteka '+r.status);var b=new Uint8Array(await r.arrayBuffer());
+ var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12));
+ return new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip')))}
+async function unlock(pw){var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.s),iterations:M.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+ var man=await (await dec('d/0.bin')).json();return man}
+function show(man){document.getElementById('f').style.display='none';document.getElementById('doc').style.display='block';document.getElementById('rv').textContent=man.rev;
+ var ls=document.getElementById('ls');man.groups.forEach(function(g){var h=document.createElement('h2');h.textContent=g.name;ls.appendChild(h);
+  g.files.forEach(function(f){var a=document.createElement('a');a.className='f';a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=f.label;
+   a.querySelector('span').innerHTML='';var t=document.createElement('span');t.textContent=f.name;var i=document.createElement('i');i.textContent=f.note+' · '+(f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' kB');
+   a.querySelector('span').appendChild(t);a.querySelector('span').appendChild(i);
+   a.addEventListener('click',async function(){var o=t.textContent;t.textContent='Preuzimam…';try{var bl=await (await dec('d/'+f.id+'.bin')).blob();
+     var u=URL.createObjectURL(new Blob([bl],{type:f.mime}));var x=document.createElement('a');x.href=u;x.download=f.name;document.body.appendChild(x);x.click();x.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+    catch(err){alert('Preuzimanje nije uspjelo: '+err.message)}t.textContent=o});ls.appendChild(a)})})}
+document.getElementById('m3').addEventListener('click',async function(){var g=this;g.disabled=true;g.textContent='Učitavam model…';
+ try{var html=await (await dec('m.bin')).text();
+  html=html.replace('</body>','<button onclick="location.reload()" style="position:fixed;left:12px;bottom:12px;z-index:99;font:600 14px system-ui;padding:9px 14px;border:0;border-radius:9px;background:#1d2227;color:#fff">Dokumentacija</button></body>');
+  document.open();document.write(html);document.close()}catch(x){g.disabled=false;g.textContent='Otvori 3D model';alert('Greška: '+x.message)}});
+async function go(pw,silent){var g=document.getElementById('g'),e=document.getElementById('e');
+ if(location.protocol==='http:'&&location.hostname!=='localhost'){e.textContent='Otvorite sigurnu adresu: https://projekt.fabrikavis.hr';return}
+ if(!window.crypto||!crypto.subtle||!window.DecompressionStream){e.textContent='Preglednik je prestar. Otvorite u novijem Chromeu ili Safariju.';return}
  g.disabled=true;g.textContent='Otvaram…';e.textContent='';
- try{var pw=new TextEncoder().encode(document.getElementById('p').value);
-  var base=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey']);
-  var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.s),iterations:M.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
-  var r=await fetch('m.bin',{cache:'no-cache'});var ct=await r.arrayBuffer();var pt;
-  try{pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(M.i)},key,ct)}catch(x){e.textContent='Kriva lozinka.';g.disabled=false;g.textContent='Otvori';return}
-  g.textContent='Učitavam model…';
-  var html=await new Response(new Blob([pt]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-  document.open();document.write(html);document.close();
- }catch(x){e.textContent='Greška: '+x.message;g.disabled=false;g.textContent='Otvori'}});
+ try{var man=await unlock(pw);try{sessionStorage.setItem('tkp',pw)}catch(x){}show(man)}
+ catch(x){g.disabled=false;g.textContent='Otvori';if(!silent)e.textContent=(x.name==='OperationError')?'Kriva lozinka.':'Greška: '+x.message}}
+document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();go(document.getElementById('p').value)});
+try{var sp=sessionStorage.getItem('tkp');if(sp)go(sp,true)}catch(x){}
 </script></body></html>
