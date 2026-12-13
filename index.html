@@ -6,12 +6,12 @@ input{width:100%;font-size:17px;padding:12px 14px;border:1px solid #cfc8bb;borde
 button:disabled{opacity:.6}#e{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}small{display:block;margin-top:16px;color:#9a9a9a;font-size:12px}</style></head>
 <body><form class="b" id="f"><h1>Fabrika Tkalča</h1><p>Tkalčićeva 10 · instalacije, 3D koordinacijski model</p>
 <input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus><button id="g">Otvori</button><div id="e"></div>
-<small>Revizija R1 13.12.2026.. Mjerodavni su projekti projektanata.</small></form>
+<small>Revizija R1 13.12.2026. Mjerodavni su projekti projektanata.</small></form>
 <script>
-var M={"s": "4dBfJ0e0fkFv6zUjkal6QA==", "i": "B4Jtxq2mTmn47kFK", "n": 600000, "v": "R1 13.12.2026."};
+var M={"s": "reE/pOxJVd8nBAd3TvcRBA==", "i": "/BnTtLcwXcjEgTPC", "n": 600000, "v": "R1 13.12.2026."};
 function b64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 document.getElementById('f').addEventListener('submit',async function(ev){ev.preventDefault();var g=document.getElementById('g'),e=document.getElementById('e');
- if(!window.crypto||!crypto.subtle||!window.DecompressionStream){e.textContent='Preglednik je prestar. Otvorite u novijem Chromeu ili Safariju.';return}
+ if(location.protocol==='http:'){e.textContent='Otvorite sigurnu adresu: https://projekt.fabrikavis.hr';return}if(!window.crypto||!crypto.subtle||!window.DecompressionStream){e.textContent='Preglednik je prestar. Otvorite u novijem Chromeu ili Safariju.';return}
  g.disabled=true;g.textContent='Otvaram…';e.textContent='';
  try{var pw=new TextEncoder().encode(document.getElementById('p').value);
   var base=await crypto.subtle.importKey('raw',pw,'PBKDF2',false,['deriveKey']);
