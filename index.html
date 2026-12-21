@@ -21,7 +21,7 @@ a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding
 <button id="m3">Otvori 3D model</button><div id="ls"></div>
 <small><a href="#" id="odj" style="color:#6b6b6b">Odjava s ovog uređaja</a></small><small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
 <script>
-var M={"s": "LNWE3jrwfkoO9Vr80w0xzg==", "n": 600000, "v": "R1 \u00b7 13.12.2026."},K=null;
+var M={"s": "LNWE3jrwfkoO9Vr80w0xzg==", "n": 600000, "v": "R2 \u00b7 21.12.2026."},K=null;
 function idb(){return new Promise(function(ok,no){var r=indexedDB.open('tk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
 async function kget(){try{var db=await idb();return await new Promise(function(ok){var q=db.transaction('k').objectStore('k').get(M.s);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}catch(x){return null}}
 async function kset(k){try{var db=await idb();db.transaction('k','readwrite').objectStore('k').put(k,M.s)}catch(x){}}
