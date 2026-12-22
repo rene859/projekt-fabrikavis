@@ -11,17 +11,17 @@ button{width:100%;font-size:17px;padding:12px;border:0;border-radius:10px;backgr
 #e{color:#b3261e;font-size:14px;min-height:20px;margin-top:10px}small{display:block;margin-top:16px;color:#9a9a9a;font-size:12px}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#6b6b6b;margin:22px 0 8px}
 a.f{display:flex;gap:12px;align-items:center;padding:11px 12px;border:1px solid #e2ddd3;border-radius:10px;margin-bottom:8px;color:inherit;text-decoration:none;cursor:pointer}
-a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding:4px 6px;text-align:center}a.f span{font-size:14px}a.f i{display:block;font-style:normal;color:#8a8a8a;font-size:12px}
-#doc{display:none}</style></head>
+a.f b{min-width:62px;font-size:13px;background:#f4f2ee;border-radius:6px;padding:4px 6px;text-align:center}a.f span{font-size:14px;min-width:0;overflow-wrap:anywhere}a.f i{display:block;font-style:normal;color:#8a8a8a;font-size:12px}
+#nv{margin:16px 0 0;padding:12px 14px 12px 30px;background:#f4f2ee;border-radius:10px;font-size:14px}#nv li{margin:0 0 6px}#nv li:last-child{margin:0}#doc{display:none}</style></head>
 <body><div class="b"><form id="f"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije, koordinacijski model</p>
 <input id="p" type="password" autocomplete="current-password" placeholder="Lozinka" autofocus>
 <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#555;margin:0 0 14px"><input id="zp" type="checkbox" checked style="width:auto;margin:0"> Zapamti me na ovom uređaju</label>
 <button id="g">Otvori</button><div id="e"></div></form>
 <div id="doc"><h1>Fabrika Tkalča</h1><p class="s">Tkalčićeva 10 · instalacije · revizija <span id="rv"></span></p>
-<button id="m3">Otvori 3D model</button><div id="ls"></div>
+<button id="m3">Otvori 3D model</button><h2 id="nh">Što je novo</h2><ul id="nv"></ul><div id="ls"></div>
 <small><a href="#" id="odj" style="color:#6b6b6b">Odjava s ovog uređaja</a></small><small>Koordinacijski model, nije projekt. Mjerodavni su projekti projektanata; odstupanja potvrditi prije izvedbe.</small></div></div>
 <script>
-var M={"s": "LNWE3jrwfkoO9Vr80w0xzg==", "n": 600000, "v": "R2 \u00b7 21.12.2026."},K=null;
+var M={"s": "LNWE3jrwfkoO9Vr80w0xzg==", "n": 600000, "v": "R3 \u00b7 22.12.2026."},K=null;
 function idb(){return new Promise(function(ok,no){var r=indexedDB.open('tk',1);r.onupgradeneeded=function(){r.result.createObjectStore('k')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
 async function kget(){try{var db=await idb();return await new Promise(function(ok){var q=db.transaction('k').objectStore('k').get(M.s);q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}catch(x){return null}}
 async function kset(k){try{var db=await idb();db.transaction('k','readwrite').objectStore('k').put(k,M.s)}catch(x){}}
@@ -34,7 +34,7 @@ async function unlock(pw){var base=await crypto.subtle.importKey('raw',new TextE
  K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(M.s),iterations:M.n,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
  return await (await dec('d/0.bin')).json()}
 function show(man){document.getElementById('f').style.display='none';document.getElementById('doc').style.display='block';document.getElementById('rv').textContent=man.rev;
- var ls=document.getElementById('ls');man.groups.forEach(function(g){var h=document.createElement('h2');h.textContent=g.name;ls.appendChild(h);
+ (man.novo||[]).forEach(function(t){var l=document.createElement('li');l.textContent=t;document.getElementById('nv').appendChild(l)});var ls=document.getElementById('ls');man.groups.forEach(function(g){var h=document.createElement('h2');h.textContent=g.name;ls.appendChild(h);
   g.files.forEach(function(f){var a=document.createElement('a');a.className='f';a.innerHTML='<b></b><span></span>';a.querySelector('b').textContent=f.label;
    a.querySelector('span').innerHTML='';var t=document.createElement('span');t.textContent=f.name;var i=document.createElement('i');i.textContent=f.note+' · '+(f.kb>1024?(f.kb/1024).toFixed(1)+' MB':f.kb+' kB');
    a.querySelector('span').appendChild(t);a.querySelector('span').appendChild(i);
